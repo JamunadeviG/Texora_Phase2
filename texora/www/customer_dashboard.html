@@ -1,0 +1,610 @@
+
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<link rel="stylesheet"
+      href="/assets/texora/css/customer_dashboard.css">
+
+<div class="tx-dashboard">
+
+    <!-- Page Header -->
+
+    <header class="tx-header">
+        <div>
+            <div class="tx-eyebrow">CUSTOMER WORKSPACE</div>
+            <h1>Overview</h1>
+        </div>
+
+        <div class="tx-date" id="tx-current-date"></div>
+    </header>
+
+
+    <!-- Welcome Banner -->
+
+    <section class="tx-banner">
+
+        <div class="tx-banner-content">
+
+            <div class="tx-banner-label">
+                TEXORA / CUSTOMER INTELLIGENCE
+            </div>
+
+            <h1>Welcome, {{ user_name | e }}.</h1>
+
+            <p>
+                Your business. Your insights. One place.
+            </p>
+
+            <div class="tx-customer">
+                <span class="tx-live-dot"></span>
+                {{ customer_name | e }}
+            </div>
+
+        </div>
+
+        <div class="tx-banner-art">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="tx-banner-letter">T</div>
+
+    </section>
+
+
+    <!-- KPI Cards -->
+
+    <section class="tx-kpi-grid">
+
+        <!-- Total Purchases -->
+
+        <article class="tx-card tx-kpi tx-featured">
+
+            <div class="tx-kpi-heading">
+                <span>Total Purchases</span>
+
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18"
+                          height="15" rx="2"/>
+                    <path d="M3 9h18M16 14h2"/>
+                </svg>
+            </div>
+
+            <h2 class="tx-money"
+                data-value="{{ kpis.total_purchases }}">
+                ₹{{ kpis.total_purchases }}
+            </h2>
+
+            <div id="tx-purchase-sparkline"></div>
+
+            <div class="tx-kpi-caption">
+                Lifetime invoiced purchase value
+            </div>
+
+        </article>
+
+
+        <!-- Outstanding Balance -->
+
+        <article class="tx-card tx-kpi">
+
+            <div class="tx-kpi-heading">
+                <span>Outstanding Balance</span>
+
+                <svg viewBox="0 0 24 24">
+                    <rect x="2" y="5" width="20"
+                          height="14" rx="2"/>
+                    <path d="M2 10h20M6 15h4"/>
+                </svg>
+            </div>
+
+            <h2 class="tx-money"
+                data-value="{{ kpis.outstanding_amount }}">
+                ₹{{ kpis.outstanding_amount }}
+            </h2>
+
+            {% if kpis.outstanding_amount <= 0 %}
+
+                <div class="tx-balance-line settled"></div>
+
+                <div class="tx-indicator positive">
+                    <span></span>
+                    No outstanding dues
+                </div>
+
+            {% else %}
+
+                <div class="tx-balance-line pending"></div>
+
+                <div class="tx-indicator negative">
+                    <span></span>
+                    Payment balance remaining
+                </div>
+
+            {% endif %}
+
+        </article>
+
+
+        <!-- Total Orders -->
+
+        <article class="tx-card tx-kpi">
+
+            <div class="tx-kpi-heading">
+                <span>Total Orders</span>
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 7l9-5 9 5v10l-9 5-9-5z"/>
+                    <path d="M3 7l9 5 9-5M12 12v10"/>
+                </svg>
+            </div>
+
+            <h2>{{ kpis.total_orders }}</h2>
+
+            <div class="tx-kpi-caption">
+                Confirmed business transactions
+            </div>
+
+            <a href="/orders" class="tx-kpi-link">
+                View orders →
+            </a>
+
+        </article>
+
+
+        <!-- Pending Orders -->
+
+        <article class="tx-card tx-kpi">
+
+            <div class="tx-kpi-heading">
+                <span>Pending Orders</span>
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+            </div>
+
+            <h2>{{ kpis.pending_orders }}</h2>
+
+            <div class="tx-kpi-caption">
+                Orders awaiting completion
+            </div>
+
+            <div class="tx-indicator neutral">
+                <span></span>
+
+                {% if kpis.pending_orders %}
+                    In progress
+                {% else %}
+                    No pending orders
+                {% endif %}
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- Analytics -->
+
+    <div class="tx-section-label">
+        BUSINESS ANALYTICS
+    </div>
+
+    <section class="tx-analytics-grid">
+
+        <article class="tx-card">
+
+            <div class="tx-card-header">
+                <div>
+                    <h3>Purchase Activity</h3>
+                    <p>Monthly invoiced purchase value</p>
+                </div>
+
+                <span class="tx-period">Last 6 months</span>
+            </div>
+
+            <div class="tx-chart-total"
+                 id="tx-six-month-total">
+                ₹0.00
+            </div>
+
+            <div id="tx-purchase-chart"
+                 class="tx-chart">
+            </div>
+
+        </article>
+
+
+        <article class="tx-card">
+
+            <div class="tx-card-header">
+                <div>
+                    <h3>Order Distribution</h3>
+                    <p>Breakdown by order status</p>
+                </div>
+            </div>
+
+            <div id="tx-status-chart"
+                 class="tx-chart">
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- Account Health and Products -->
+
+    <section class="tx-insights-grid">
+
+        <article class="tx-card">
+
+            <div class="tx-card-header">
+                <div>
+                    <h3>Account Health</h3>
+                    <p>Your current payment position</p>
+                </div>
+            </div>
+
+            {% if kpis.outstanding_amount <= 0 %}
+
+                <div class="tx-health positive">
+
+                    <div class="tx-health-icon">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 12l5 5L19 8"/>
+                        </svg>
+
+                    </div>
+
+                    <h2>All Settled</h2>
+
+                    <p>
+                        You currently have no outstanding
+                        invoice balance.
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <div class="tx-health negative">
+
+                    <div class="tx-health-icon">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 6v7M12 17h.01"/>
+                        </svg>
+
+                    </div>
+
+                    <h2>Balance Remaining</h2>
+
+                    <p>
+                        You have an outstanding invoice balance of
+                        <strong class="tx-money"
+                                data-value="{{ kpis.outstanding_amount }}">
+                        </strong>.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+            <a href="/invoices" class="tx-outline-link">
+                Review invoices →
+            </a>
+
+        </article>
+
+
+        <!-- Top Products -->
+
+        <article class="tx-card">
+
+            <div class="tx-card-header">
+                <div>
+                    <h3>Top Purchased Products</h3>
+                    <p>Ranked by net purchase value</p>
+                </div>
+            </div>
+
+            <div class="tx-products">
+
+                {% for product in top_products %}
+
+                    <div class="tx-product">
+
+                        <div class="tx-product-rank">
+                            {{ "%02d" | format(loop.index) }}
+                        </div>
+
+                        <div class="tx-product-details">
+
+                            <strong>
+                                {{ product.item_name | e }}
+                            </strong>
+
+                            <small>
+                                {{ product.item_code | e }}
+                                ·
+                                {{ product.quantity | round(2) }}
+                                {{ product.uom | e }}
+                            </small>
+
+                            <div class="tx-product-track">
+
+                                <div class="tx-product-fill"
+                                     data-amount="{{ product.amount }}">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <strong class="tx-money"
+                                data-value="{{ product.amount }}">
+                        </strong>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="tx-empty">
+                        No purchase history available.
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- Transactions -->
+
+    <div class="tx-section-label">
+        RECENT TRANSACTIONS
+    </div>
+
+    <section class="tx-card">
+
+        <div class="tx-card-header">
+
+            <div>
+                <h3>Recent Orders</h3>
+                <p>Your latest confirmed sales orders</p>
+            </div>
+
+            <a href="/orders" class="tx-outline-link">
+                View all →
+            </a>
+
+        </div>
+
+        <div class="tx-table-wrapper">
+
+            <table class="tx-table">
+
+                <thead>
+                    <tr>
+                        <th>Order Reference</th>
+                        <th>Order Date</th>
+                        <th>Delivery Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for order in recent_orders %}
+
+                    <tr>
+
+                        <td class="tx-reference">
+                            {{ order.name | e }}
+                        </td>
+
+                        <td>
+                            {{ frappe.utils.formatdate(
+                                order.transaction_date
+                            ) }}
+                        </td>
+
+                        <td>
+                            {% if order.delivery_date %}
+                                {{ frappe.utils.formatdate(
+                                    order.delivery_date
+                                ) }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ frappe.utils.fmt_money(
+                                order.grand_total,
+                                currency=order.currency
+                            ) }}
+                        </td>
+
+                        <td>
+                            <span class="tx-status"
+                                  data-status="{{ order.status | e }}">
+                                {{ order.status | e }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" class="tx-empty">
+                            No confirmed orders available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- Recent Invoices -->
+
+    <section class="tx-card">
+
+        <div class="tx-card-header">
+
+            <div>
+                <h3>Recent Invoices</h3>
+                <p>Your latest billing transactions</p>
+            </div>
+
+            <a href="/invoices" class="tx-outline-link">
+                View all →
+            </a>
+
+        </div>
+
+        <div class="tx-table-wrapper">
+
+            <table class="tx-table">
+
+                <thead>
+                    <tr>
+                        <th>Invoice Reference</th>
+                        <th>Invoice Date</th>
+                        <th>Due Date</th>
+                        <th>Amount</th>
+                        <th>Outstanding</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for invoice in recent_invoices %}
+
+                    <tr>
+
+                        <td class="tx-reference">
+                            {{ invoice.name | e }}
+                        </td>
+
+                        <td>
+                            {{ frappe.utils.formatdate(
+                                invoice.posting_date
+                            ) }}
+                        </td>
+
+                        <td>
+                            {% if invoice.due_date %}
+                                {{ frappe.utils.formatdate(
+                                    invoice.due_date
+                                ) }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ frappe.utils.fmt_money(
+                                invoice.grand_total,
+                                currency=invoice.currency
+                            ) }}
+                        </td>
+
+                        <td>
+                            {{ frappe.utils.fmt_money(
+                                invoice.outstanding_amount,
+                                currency=invoice.currency
+                            ) }}
+                        </td>
+
+                        <td>
+                            <span class="tx-status"
+                                  data-status="{{ invoice.status | e }}">
+                                {{ invoice.status | e }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="tx-empty">
+                            No invoices available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- Nual -->
+
+    <section class="tx-nual-banner">
+
+        <div class="tx-nual-symbol">✦</div>
+
+        <div>
+
+            <div class="tx-banner-label">
+                POWERED BY NUAL AI
+            </div>
+
+            <h3>Intelligence at your fingertips.</h3>
+
+            <p>
+                Ask Nual about your orders, purchases,
+                invoices and business transactions.
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer class="tx-footer">
+        TEXORA · Customer Intelligence Platform
+    </footer>
+
+</div>
+
+
+<script type="application/json" id="tx-dashboard-data">
+    {{ {
+        "monthly_purchases": monthly_purchases,
+        "order_status": order_status
+    } | tojson }}
+</script>
+
+<script src="/assets/texora/js/customer_dashboard.js"
+        defer>
+</script>
+
+{% endblock %}

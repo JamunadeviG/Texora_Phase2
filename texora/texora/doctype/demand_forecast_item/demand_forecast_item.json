@@ -1,0 +1,127 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-14 14:01:42.037718",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_name",
+  "item_group",
+  "stock_uom",
+  "colour",
+  "size",
+  "best_model",
+  "forecast_demand",
+  "expected_revenue",
+  "price_source",
+  "test_mae",
+  "test_rmse",
+  "test_wape"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item Code",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "label": "Item Group",
+   "options": "Item Group",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_uom",
+   "fieldtype": "Link",
+   "label": "Stock UOM",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "colour",
+   "fieldtype": "Data",
+   "label": "Colour",
+   "read_only": 1
+  },
+  {
+   "fieldname": "size",
+   "fieldtype": "Data",
+   "label": "Size",
+   "read_only": 1
+  },
+  {
+   "fieldname": "best_model",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Best Model",
+   "read_only": 1
+  },
+  {
+   "fieldname": "forecast_demand",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Forecast Demand",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expected_revenue",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Expected Revenue",
+   "read_only": 1
+  },
+  {
+   "fieldname": "price_source",
+   "fieldtype": "Data",
+   "label": "Price Source",
+   "read_only": 1
+  },
+  {
+   "fieldname": "test_mae",
+   "fieldtype": "Float",
+   "label": "Test MAE",
+   "read_only": 1
+  },
+  {
+   "fieldname": "test_rmse",
+   "fieldtype": "Float",
+   "label": "Test RMSE",
+   "read_only": 1
+  },
+  {
+   "fieldname": "test_wape",
+   "fieldtype": "Percent",
+   "label": "Test WAPE",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-14 14:06:14.597547",
+ "modified_by": "Administrator",
+ "module": "Texora",
+ "name": "Demand Forecast Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "DESIGN-.####",
+ "creation": "2026-12-12 10:24:54.305388",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "design_name",
+  "description",
+  "design_patterns",
+  "bundle_parent_template",
+  "components"
+ ],
+ "fields": [
+  {
+   "fieldname": "design_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Design Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "design_patterns",
+   "fieldtype": "Attachment Gallery",
+   "label": "Design Patterns"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "bundle_parent_template",
+   "fieldtype": "Link",
+   "label": "Bundle Parent Template",
+   "options": "Item"
+  },
+  {
+   "fieldname": "components",
+   "fieldtype": "Table",
+   "label": "Components",
+   "options": "Design Catalog Components"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-12 10:42:50.047664",
+ "modified_by": "Administrator",
+ "module": "Texora",
+ "name": "Design Catalog",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

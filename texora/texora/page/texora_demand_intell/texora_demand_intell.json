@@ -1,0 +1,28 @@
+{
+ "content": null,
+ "creation": "2026-12-14 14:45:28.131825",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-14 14:45:28.131825",
+ "modified_by": "Administrator",
+ "module": "Texora",
+ "name": "texora-demand-intell",
+ "owner": "Administrator",
+ "page_name": "texora-demand-intell",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Demand Forecast Manager"
+  }
+ ],
+ "script": null,
+ "shared_page": 0,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Texora Demand Intelligence",
+ "type": ""
+}

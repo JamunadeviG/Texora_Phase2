@@ -4,6 +4,42 @@ app_publisher = "JamunadeviG"
 app_description = "Texora is a women\'s ethnic wear company"
 app_email = "jamunadevig.2006@gmail.com"
 app_license = "mit"
+app_include_js = "/assets/texora/js/reorder_recommendation.js"
+web_include_js = [
+    "/assets/texora/js/nual_portal.js"
+]
+
+web_include_css = [
+    "/assets/texora/css/nual_portal.css"
+]
+portal_menu_items = [
+    {
+        "title": "Dashboard",
+        "route": "/customer_dashboard",
+        "role": "Customer"
+    }
+]
+
+# Texora Customer Portal
+
+_existing_web_js = globals().get("web_include_js", [])
+
+if isinstance(_existing_web_js, str):
+    _existing_web_js = [_existing_web_js]
+
+web_include_js = list(_existing_web_js) + [
+    "/assets/texora/js/customer_portal.js"
+]
+
+
+_existing_web_css = globals().get("web_include_css", [])
+
+if isinstance(_existing_web_css, str):
+    _existing_web_css = [_existing_web_css]
+
+web_include_css = list(_existing_web_css) + [
+    "/assets/texora/css/customer_portal.css"
+]
 
 # Apps
 # ------------------

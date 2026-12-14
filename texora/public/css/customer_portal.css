@@ -1,0 +1,640 @@
+
+body.tx-portal-active {
+    --tx-sidebar-width: 235px;
+    padding-left: var(--tx-sidebar-width);
+}
+
+
+/* Sidebar */
+
+#tx-portal-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--tx-sidebar-width);
+    background: #101010;
+    border-right: 1px solid #262626;
+    color: #ffffff;
+    padding: 28px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 1040;
+    box-sizing: border-box;
+}
+
+#tx-portal-sidebar * {
+    box-sizing: border-box;
+}
+
+.tx-portal-brand {
+    display: block;
+    padding: 0 12px;
+    color: #ffffff !important;
+    font-size: 27px;
+    font-weight: 850;
+    letter-spacing: -1.5px;
+    text-decoration: none !important;
+}
+
+.tx-portal-brand span {
+    color: #ef4444;
+}
+
+.tx-portal-subtitle {
+    padding: 5px 12px 10px;
+    font-size: 9px;
+    font-weight: 550;
+    letter-spacing: 2px;
+    color: #a3a3a3;
+}
+
+.tx-portal-divider {
+    height: 1px;
+    min-height: 1px;
+    background: #2b2b2b;
+    margin: 18px 10px;
+}
+
+.tx-portal-label {
+    padding: 0 12px;
+    margin-bottom: 10px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #737373;
+}
+
+.tx-portal-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tx-portal-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px;
+    border-radius: 6px;
+    color: #bdbdbd !important;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 500;
+    transition:
+        background 0.18s ease,
+        color 0.18s ease;
+}
+
+.tx-portal-link svg,
+#tx-portal-toggle svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tx-portal-link:hover {
+    background: #242424;
+    color: #ffffff !important;
+}
+
+.tx-portal-link.active {
+    background: linear-gradient(
+        100deg,
+        #991b1b,
+        #7f1d1d
+    );
+    color: #ffffff !important;
+}
+
+.tx-portal-spacer {
+    flex: 1;
+    min-height: 35px;
+}
+
+
+/* Nual Sidebar Card */
+
+.tx-portal-nual {
+    padding: 16px;
+    background: linear-gradient(
+        145deg,
+        #262020,
+        #1b1b1b
+    );
+    border: 1px solid #383030;
+    border-radius: 9px;
+}
+
+.tx-portal-nual-symbol {
+    font-size: 25px;
+    color: #f87171;
+    margin-bottom: 10px;
+}
+
+.tx-portal-nual strong {
+    display: block;
+    font-size: 14px;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.tx-portal-nual p {
+    font-size: 11px;
+    color: #a3a3a3;
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+.tx-portal-nual small {
+    display: block;
+    padding-top: 10px;
+    border-top: 1px solid #383030;
+    color: #fca5a5;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* Existing Website Layout */
+
+body.tx-portal-active .web-sidebar {
+    display: none !important;
+}
+
+body.tx-portal-active .page-content-wrapper {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+}
+
+body.tx-portal-active .page-content {
+    min-width: 0;
+}
+
+body.tx-portal-active .navbar .container,
+body.tx-portal-active main > .container {
+    max-width: 1600px;
+}
+
+
+/* Mobile Navigation */
+
+#tx-portal-toggle {
+    display: none;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #303030;
+    border-radius: 6px;
+    background: #171717;
+    color: #ffffff;
+    z-index: 1042;
+    cursor: pointer;
+}
+
+#tx-portal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #00000070;
+    z-index: 1039;
+}
+
+@media (max-width: 900px) {
+
+    body.tx-portal-active {
+        padding-left: 0;
+    }
+
+    #tx-portal-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        padding-top: 65px;
+    }
+
+    #tx-portal-toggle {
+        display: flex;
+    }
+
+    body.tx-sidebar-open #tx-portal-sidebar {
+        transform: translateX(0);
+    }
+
+    body.tx-sidebar-open #tx-portal-overlay {
+        display: block;
+    }
+
+    body.tx-portal-active .navbar {
+        padding-left: 50px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #tx-portal-sidebar,
+    .tx-portal-link {
+        transition: none;
+    }
+
+}
+
+
+/* ==========================================
+   TEXORA PERMANENT DARK PORTAL
+   ========================================== */
+
+body.tx-portal-active {
+    --tx-sidebar-width: 235px;
+    --tx-portal-bg: #0b0b0d;
+    --tx-portal-surface: #171719;
+
+    --bg-color: #0b0b0d;
+    --fg-color: #171719;
+    --card-bg: #171719;
+    --text-color: #f5f5f5;
+    --heading-color: #ffffff;
+    --text-muted: #a3a3a3;
+    --border-color: #29292d;
+    --control-bg: #202023;
+    --subtle-fg: #202023;
+    --disabled-control-bg: #202023;
+    --navbar-bg: #111113;
+
+    background: #0b0b0d !important;
+    color: #f5f5f5 !important;
+    color-scheme: dark;
+
+    margin: 0 !important;
+    padding: 0 0 0 var(--tx-sidebar-width) !important;
+
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* Remove Frappe Default Navigation */
+
+body.tx-portal-active .navbar,
+body.tx-portal-active .web-footer,
+body.tx-portal-active .web-sidebar,
+body.tx-portal-active .page-breadcrumbs,
+body.tx-portal-active .breadcrumb-container {
+    display: none !important;
+}
+
+
+/* Reset Frappe Website Containers */
+
+body.tx-portal-active .page-content-wrapper,
+body.tx-portal-active .page-content,
+body.tx-portal-active .web-page-content,
+body.tx-portal-active .page-container,
+body.tx-portal-active .page_content,
+body.tx-portal-active main {
+    background: transparent !important;
+    min-width: 0;
+}
+
+body.tx-portal-active main {
+    width: 100%;
+    margin: 0 !important;
+}
+
+body.tx-portal-active main > .container,
+body.tx-portal-active .page-container > .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.tx-portal-active .page-content-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+}
+
+body.tx-portal-active .page-content {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+/* Remove Default Page Header on Dashboard */
+
+body.tx-portal-active.tx-dashboard-page .page-header,
+body.tx-portal-active.tx-dashboard-page .page-header-wrapper,
+body.tx-portal-active.tx-dashboard-page .page-head {
+    display: none !important;
+}
+
+
+/* Refined Sidebar */
+
+#tx-portal-sidebar {
+    background: #111113;
+    border-right: 1px solid #262629;
+
+    padding: 24px 16px 18px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #303034 transparent;
+
+    overscroll-behavior: contain;
+}
+
+.tx-portal-divider {
+    margin: 14px 10px;
+}
+
+.tx-portal-link {
+    padding: 11px 12px;
+}
+
+.tx-portal-spacer {
+    min-height: 16px;
+}
+
+.tx-portal-nual {
+    padding: 14px;
+    background: linear-gradient(
+        145deg,
+        #241719,
+        #18181b
+    );
+    border-color: #382629;
+}
+
+.tx-portal-nual-symbol {
+    margin-bottom: 6px;
+}
+
+.tx-portal-nual p {
+    margin-bottom: 8px;
+}
+
+
+/* Dark Scrollbars */
+
+body.tx-portal-active::-webkit-scrollbar,
+#tx-portal-sidebar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+body.tx-portal-active::-webkit-scrollbar-track,
+#tx-portal-sidebar::-webkit-scrollbar-track {
+    background: #111113;
+}
+
+body.tx-portal-active::-webkit-scrollbar-thumb,
+#tx-portal-sidebar::-webkit-scrollbar-thumb {
+    background: #343438;
+    border-radius: 8px;
+}
+
+body.tx-portal-active::-webkit-scrollbar-thumb:hover,
+#tx-portal-sidebar::-webkit-scrollbar-thumb:hover {
+    background: #52525b;
+}
+
+
+/* Native Portal Pages */
+
+body.tx-portal-active:not(.tx-dashboard-page)
+.page-content {
+    padding: 28px 32px !important;
+}
+
+body.tx-portal-active h1,
+body.tx-portal-active h2,
+body.tx-portal-active h3,
+body.tx-portal-active h4 {
+    color: #f5f5f5;
+}
+
+body.tx-portal-active .form-control,
+body.tx-portal-active .input-with-feedback {
+    background: #202023;
+    color: #f5f5f5;
+    border-color: #343438;
+}
+
+body.tx-portal-active .list-item,
+body.tx-portal-active .web-list-item {
+    background: #171719;
+    border-color: #29292d;
+    color: #f5f5f5;
+}
+
+body.tx-portal-active .dropdown-menu,
+body.tx-portal-active .modal-content {
+    background: #171719;
+    color: #f5f5f5;
+    border-color: #303034;
+}
+
+
+/* Mobile Layout */
+
+@media (max-width: 900px) {
+
+    body.tx-portal-active {
+        padding-left: 0 !important;
+    }
+
+    body.tx-portal-active:not(.tx-dashboard-page)
+    .page-content {
+        padding: 65px 18px 24px !important;
+    }
+
+}
+
+
+/* ==========================================
+   TEXORA - OVERRIDE FRAPPE WEBSITE LAYOUT
+   ========================================== */
+
+html:has(body.tx-portal-active) {
+    background: #0b0b0d !important;
+    color-scheme: dark !important;
+}
+
+body.tx-portal-active {
+    background: #0b0b0d !important;
+    background-color: #0b0b0d !important;
+    color: #f5f5f5 !important;
+
+    --bg-color: #0b0b0d;
+    --fg-color: #171719;
+    --text-color: #f5f5f5;
+    --heading-color: #ffffff;
+    --border-color: #29292d;
+
+    color-scheme: dark !important;
+}
+
+
+/* Override Frappe's outer containers */
+
+body.tx-portal-active #page,
+body.tx-portal-active [id^="page-"],
+body.tx-portal-active .website-content,
+body.tx-portal-active .web-page-content,
+body.tx-portal-active .page-content-wrapper,
+body.tx-portal-active .page-content,
+body.tx-portal-active .page-container,
+body.tx-portal-active .page_content,
+body.tx-portal-active .page-wrapper,
+body.tx-portal-active main,
+body.tx-portal-active main > .container,
+body.tx-portal-active .container,
+body.tx-portal-active .container-fluid {
+    background-color: #0b0b0d !important;
+}
+
+
+/* Hide Frappe's default navbar */
+
+body.tx-portal-active .navbar,
+body.tx-portal-active .web-navbar,
+body.tx-portal-active header.navbar {
+    display: none !important;
+}
+
+
+/* Remove Powered by ERPNext footer */
+
+body.tx-portal-active .web-footer,
+body.tx-portal-active .website-footer,
+body.tx-portal-active .footer-powered,
+body.tx-portal-active footer:not(.tx-footer) {
+    display: none !important;
+}
+
+
+/* Dashboard alignment */
+
+body.tx-portal-active .tx-dashboard {
+    background: #0b0b0d !important;
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px 32px 24px;
+    box-sizing: border-box;
+}
+
+body.tx-portal-active .tx-header h1 {
+    color: #ffffff !important;
+}
+
+
+/* Preserve our custom footer */
+
+body.tx-portal-active .tx-footer {
+    display: block !important;
+    background: transparent !important;
+    color: #85858e !important;
+    border: none !important;
+}
+
+
+/* Dark scrollbars */
+
+html:has(body.tx-portal-active),
+body.tx-portal-active,
+#tx-portal-sidebar {
+    scrollbar-width: thin !important;
+    scrollbar-color: #343438 #111113 !important;
+}
+
+html:has(body.tx-portal-active)::-webkit-scrollbar,
+#tx-portal-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+html:has(body.tx-portal-active)::-webkit-scrollbar-track,
+#tx-portal-sidebar::-webkit-scrollbar-track {
+    background: #111113;
+}
+
+html:has(body.tx-portal-active)::-webkit-scrollbar-thumb,
+#tx-portal-sidebar::-webkit-scrollbar-thumb {
+    background: #343438;
+    border-radius: 10px;
+}
+
+
+/* Responsive alignment */
+
+@media (max-width: 900px) {
+    body.tx-portal-active .tx-dashboard {
+        padding: 65px 20px 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    body.tx-portal-active .tx-dashboard {
+        padding: 65px 14px 20px;
+    }
+}
+/* TEXORA FINAL PORTAL OVERRIDES */
+
+html:has(body.tx-portal-active),
+body.tx-portal-active {
+    background: #0b0b0d !important;
+    color: #f5f5f5 !important;
+    color-scheme: dark !important;
+    min-height: 100vh !important;
+}
+
+body.tx-portal-active #page,
+body.tx-portal-active [id^="page-"],
+body.tx-portal-active .website-content,
+body.tx-portal-active .web-page-content,
+body.tx-portal-active .page-content-wrapper,
+body.tx-portal-active .page-content,
+body.tx-portal-active .page-container,
+body.tx-portal-active .page_content,
+body.tx-portal-active .page-wrapper,
+body.tx-portal-active main {
+    background: #0b0b0d !important;
+}
+
+/* Hide native Frappe header and footer */
+
+body.tx-portal-active .navbar,
+body.tx-portal-active .web-navbar,
+body.tx-portal-active .web-footer,
+body.tx-portal-active .website-footer,
+body.tx-portal-active .footer-powered,
+body.tx-portal-active footer:not(.tx-footer) {
+    display: none !important;
+}
+
+/* Dark scrollbar */
+
+body.tx-portal-active::-webkit-scrollbar {
+    width: 7px;
+}
+
+body.tx-portal-active::-webkit-scrollbar-track {
+    background: #0b0b0d;
+}
+
+body.tx-portal-active::-webkit-scrollbar-thumb {
+    background: #343438;
+    border-radius: 10px;
+}
